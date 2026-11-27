@@ -1,3 +1,27 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+@import "tailwindcss";
+
+@theme inline {
+    --color-blush: var(--c-blush);
+    --color-petal: var(--c-petal);
+    --color-rose: var(--c-rose);
+    --color-orchid: var(--c-orchid);
+    --color-lilac: var(--c-lilac);
+    --color-ink: var(--c-ink);
+    --font-display: var(--f-display), sans-serif;
+    --font-sans: var(--f-sans), sans-serif;
+}
+
+body {
+    background: linear-gradient(
+            135deg,
+            var(--c-bg-from),
+            var(--c-bg-via) 50%,
+            var(--c-bg-to)
+        )
+        fixed;
+    color: var(--c-ink);
+}
