@@ -38,7 +38,7 @@ class SiteSetting extends Model implements HasMedia
         return static::firstOrCreate(['id' => 1]);
     }
 
-    public function activeTrack(): BelongsTo
+    public function activeTrack()
     {
         return $this->belongsTo(Track::class, 'active_track_id');
     }

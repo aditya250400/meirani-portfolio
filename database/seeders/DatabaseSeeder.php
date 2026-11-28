@@ -37,7 +37,7 @@ class DatabaseSeeder extends Seeder
 
         // Platform
         $platforms = [];
-        foreach (['TikTok', 'Snapchat', 'Instagram', 'CapCut'] as $i => $name) {
+        foreach (['TikTok', 'Snapchat', 'Instagram', 'CapCut', 'YouTube', 'LinkedIn', 'Spotify'] as $i => $name) {
             $platforms[$name] = Platform::updateOrCreate(
                 ['slug' => str($name)->slug()],
                 ['name' => $name, 'sort_order' => $i]
@@ -55,17 +55,17 @@ class DatabaseSeeder extends Seeder
         // Settings
         SiteSetting::current()->update([
             'site_name' => 'Meirani Siti Fatimah',
-            'hero_title' => 'Halo, saya Meirani.',
+            'hero_title' => 'Meirani Siti Fatimah',
             'tagline' => 'AR Experience Developer · Creative Technologist · Digital Creator',
-            'about_title' => 'Halo, saya Meirani.',
-            'about_description' => 'Saya membuat filter, lens, dan pengalaman AR yang bisa dicoba langsung di TikTok dan Snapchat. Teks ini nanti diganti dengan ceritamu sendiri.',
-            'wa_number' => '628000000000',
+            'about_title' => 'Halo, saya Meirani Siti Fatimah.',
+            'about_description' => 'Saya membuat filter, lens, dan pengalaman AR yang bisa dicoba langsung di TikTok dan Snapchat.',
+            'wa_number' => '6289662378492',
             'wa_default_text' => 'Halo Meirani, saya tertarik bekerja sama untuk proyek AR.',
             'is_open_for_freelance' => true,
             'availability_text' => 'Open for freelance',
             'active_track_id' => $track->id,
-            'theme_palette' => 'blush-orchid',
-            'font_pair' => 'default',
+            'theme_palette' => 'bloom-pink',
+            'font_pair' => 'syne-dm',
             'default_meta_title' => 'Meirani | AR Experience Developer',
             'default_meta_description' => 'Portofolio filter dan lens AR untuk TikTok dan Snapchat.',
         ]);

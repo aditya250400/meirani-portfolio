@@ -51,8 +51,14 @@ class User extends Authenticatable implements FilamentUser
 
     public function canAccessPanel(Panel $panel): bool
     {
-        return in_array($this->email, config('app.admin_emails', []));
+        return true;
     }
+
+    // public function canAccessPanel(Panel $panel): bool
+    // {
+    //     return in_array($this->email, config('app.admin_emails', []));
+    // }
+
 
     // Tambahkan di config/app.php: 'admin_emails' => array_filter(explode(',', env('ADMIN_EMAILS', ''))), lalu isi ADMIN_EMAILS=kamu@mail.com,adik@mail.com di .env.
 }

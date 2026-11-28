@@ -7,7 +7,7 @@ use Spatie\MediaLibrary\InteractsWithMedia;
 
 use Illuminate\Database\Eloquent\Model;
 
-class Track extends Model
+class Track extends Model implements HasMedia
 {
     use InteractsWithMedia;
 
