@@ -74,27 +74,59 @@ class EditSiteSetting extends EditRecord
                     ])
                     ->columnSpanFull(),
 
+
                 Section::make('Music & Theme')
                     ->schema([
                         Select::make('active_track_id')
                             ->label('Lagu aktif')
                             ->options(fn() => Track::pluck('title', 'id'))
                             ->searchable()
-                            ->placeholder('Tanpa musik')->columnSpanFull(),
+                            ->placeholder('Tanpa musik')
+                            ->columnSpanFull(),
 
-                        Select::make('theme_palette')->required()->live()->allowHtml()
-                            ->options(fn() => collect(config('theme.palettes'))->map(function ($p) {
-                                $dots = collect(['petal', 'rose', 'orchid', 'lilac', 'ink'])
-                                    ->map(fn($k) => "<span style=\"display:inline-block;width:14px;height:14px;border-radius:50%;background:{$p['colors'][$k]}\"></span>")
-                                    ->implode('');
+                        Select::make('theme_palette')
+                            ->label('Theme Palette')
+                            ->required()
+                            ->live()
+                            ->allowHtml()
+                            ->options(fn() => collect(config('theme.palettes'))
+                                ->sortBy('label', SORT_NATURAL | SORT_FLAG_CASE)
+                                ->map(function ($p) {
+                                    $dots = collect([
+                                        'petal',
+                                        'rose',
+                                        'orchid',
+                                        'lilac',
+                                        'ink',
+                                    ])
+                                        ->map(fn($k) => sprintf(
+                                            '<span style="display:inline-block;width:14px;height:14px;border-radius:50%%;background:%s"></span>',
+                                            e($p['colors'][$k])
+                                        ))
+                                        ->implode('');
 
-                                return "<span style=\"display:inline-flex;gap:4px;align-items:center\">{$dots}<span style=\"margin-left:6px\">{$p['label']}</span></span>";
-                            })->all())->columnSpanFull(),
+                                    return "
+                        <span style='display:inline-flex;gap:4px;align-items:center'>
+                            {$dots}
+                            <span style='margin-left:6px'>" . e($p['label']) . "</span>
+                        </span>
+                    ";
+                                })
+                                ->all())
+                            ->columnSpanFull(),
 
-                        Select::make('font_pair')->required()->live()
-                            ->options(fn() => collect(config('theme.fonts'))->map(fn($f) => $f['label'])->all())->columnSpanFull(),
+                        Select::make('font_pair')
+                            ->label('Font Pair')
+                            ->required()
+                            ->live()
+                            ->options(fn() => collect(config('theme.fonts'))
+                                ->sortBy('label', SORT_NATURAL | SORT_FLAG_CASE)
+                                ->map(fn($f) => $f['label'])
+                                ->all())
+                            ->columnSpanFull(),
                     ])
                     ->columnSpanFull(),
+
 
 
                 View::make('filament.components.theme-preview')

@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Str;
 use App\Enums\ContentStatus;
 use App\Models\Concerns\IsPublishable;
 use Illuminate\Database\Eloquent\Casts\Attribute;
@@ -69,5 +70,14 @@ class Project extends Model implements HasMedia
         $this->addMediaConversion('thumb')->format('webp')->width(600)->nonQueued();
         $this->addMediaConversion('large')->format('webp')->width(1600)
             ->performOnCollections('gallery')->nonQueued();
+    }
+
+    protected static function booted(): void
+    {
+        static::saving(function (Project $project) {
+            if ($project->isDirty('title') || empty($project->slug)) {
+                $project->slug = Str::slug($project->title);
+            }
+        });
     }
 }

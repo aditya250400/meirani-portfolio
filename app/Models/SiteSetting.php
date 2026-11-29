@@ -45,10 +45,10 @@ class SiteSetting extends Model implements HasMedia
 
     public function registerMediaCollections(): void
     {
-        $this->addMediaCollection('hero_poster')->singleFile();
-        $this->addMediaCollection('hero_video')->singleFile();
-        $this->addMediaCollection('about_photo')->singleFile();
-        $this->addMediaCollection('og_image')->singleFile();
+        $this->addMediaCollection('hero_poster')->singleFile()->useDisk('public');
+        $this->addMediaCollection('hero_video')->singleFile()->useDisk('public');
+        $this->addMediaCollection('about_photo')->singleFile()->useDisk('public');
+        $this->addMediaCollection('og_image')->singleFile()->useDisk('public');
     }
 
     public function registerMediaConversions(?Media $media = null): void

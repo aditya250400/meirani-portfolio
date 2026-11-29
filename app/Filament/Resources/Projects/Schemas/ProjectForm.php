@@ -3,12 +3,12 @@
 namespace App\Filament\Resources\Projects\Schemas;
 
 use App\Enums\ContentStatus;
-use Filament\Forms\Components\DateTimePicker;
-use Filament\Forms\Components\Select;
-use Filament\Forms\Components\TextInput;
-use Filament\Forms\Components\Textarea;
-use Filament\Forms\Components\Toggle;
 use Filament\Schemas\Schema;
+use App\Models\Project;
+use Filament\Forms\Components\{DateTimePicker, RichEditor, Select, SpatieMediaLibraryFileUpload, TagsInput, Textarea, TextInput, Toggle};
+use Filament\Schemas\Components\{Grid, Section};
+use Illuminate\Support\Str;
+use Filament\Schemas\Components\Utilities\Set;
 
 class ProjectForm
 {
@@ -16,47 +16,36 @@ class ProjectForm
     {
         return $schema
             ->components([
-                TextInput::make('platform_id')
-                    ->required()
-                    ->numeric(),
-                TextInput::make('title')
-                    ->required(),
-                TextInput::make('slug')
-                    ->required(),
-                TextInput::make('year')
-                    ->default(null),
-                TextInput::make('role')
-                    ->default(null),
-                TextInput::make('summary')
-                    ->default(null),
-                Textarea::make('description')
-                    ->default(null)
-                    ->columnSpanFull(),
-                Textarea::make('tools')
-                    ->default(null)
-                    ->columnSpanFull(),
-                Textarea::make('youtube_url')
-                    ->default(null)
-                    ->columnSpanFull(),
-                Textarea::make('try_url')
-                    ->default(null)
-                    ->columnSpanFull(),
-                Toggle::make('is_featured')
-                    ->required(),
-                TextInput::make('sort_order')
-                    ->required()
-                    ->numeric()
-                    ->default(0),
-                Select::make('status')
-                    ->options(ContentStatus::class)
-                    ->default('draft')
-                    ->required(),
-                DateTimePicker::make('published_at'),
-                TextInput::make('seo_title')
-                    ->default(null),
-                Textarea::make('seo_description')
-                    ->default(null)
-                    ->columnSpanFull(),
+                Section::make('Konten')->schema([
+                    TextInput::make('title')->required()->unique(ignoreRecord: true)->live(onBlur: true)
+                        ->unique(),
+                    Select::make('platform_id')->relationship('platform', 'name')->required()->preload(),
+                    TextInput::make('year')->maxLength(4),
+                    TextInput::make('role'),
+                    Textarea::make('summary')->rows(2)->maxLength(200),
+                    TagsInput::make('tools'),
+                    RichEditor::make('description')->columnSpanFull(),
+                ])->columns(2)->columnSpanFull(),
+
+                Section::make('Media & Link')->schema([
+                    SpatieMediaLibraryFileUpload::make('thumbnail')->collection('thumbnail')->image()->imageEditor(),
+                    SpatieMediaLibraryFileUpload::make('gallery')->collection('gallery')->multiple()->reorderable()->image(),
+                    TextInput::make('youtube_url')->url()
+                        ->rule('regex:~(youtu\.be/|youtube\.com/(watch\?v=|embed/|shorts/))[\w-]{11}~')
+                        ->validationMessages(['regex' => 'Link YouTube tidak valid.']),
+                    TextInput::make('try_url')->url()->label('Link "Try the effect"'),
+                ])->columns(2)->columnSpanFull(),
+
+                Section::make('Publikasi')->schema([
+                    Select::make('status')->options(ContentStatus::class)->default('draft')->required(),
+                    DateTimePicker::make('published_at')->helperText('Kosong = otomatis saat dipublish. Isi tanggal depan untuk jadwal terbit.'),
+                    Toggle::make('is_featured')->label('Tampil di Home'),
+                ]),
+
+                Section::make('SEO')->schema([
+                    TextInput::make('seo_title')->maxLength(60),
+                    Textarea::make('seo_description')->maxLength(160)->rows(2),
+                ]),
             ]);
     }
 }

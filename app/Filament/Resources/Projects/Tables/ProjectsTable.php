@@ -2,15 +2,14 @@
 
 namespace App\Filament\Resources\Projects\Tables;
 
+use App\Enums\ContentStatus;
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
-use Filament\Actions\ForceDeleteBulkAction;
-use Filament\Actions\RestoreBulkAction;
-use Filament\Tables\Columns\IconColumn;
-use Filament\Tables\Columns\TextColumn;
-use Filament\Tables\Filters\TrashedFilter;
 use Filament\Tables\Table;
+use Filament\Tables\Columns\{IconColumn, SpatieMediaLibraryImageColumn, TextColumn};
+use Filament\Tables\Filters\{SelectFilter, TrashedFilter};
+use Filament\Actions\{DeleteAction, ForceDeleteBulkAction, RestoreBulkAction};
 
 class ProjectsTable
 {
@@ -18,48 +17,27 @@ class ProjectsTable
     {
         return $table
             ->columns([
-                TextColumn::make('platform_id')
-                    ->numeric()
-                    ->sortable(),
-                TextColumn::make('title')
-                    ->searchable(),
-                TextColumn::make('slug')
-                    ->searchable(),
-                TextColumn::make('year')
-                    ->searchable(),
-                TextColumn::make('role')
-                    ->searchable(),
-                TextColumn::make('summary')
-                    ->searchable(),
-                IconColumn::make('is_featured')
-                    ->boolean(),
-                TextColumn::make('sort_order')
-                    ->numeric()
-                    ->sortable(),
-                TextColumn::make('status')
-                    ->badge()
-                    ->searchable(),
-                TextColumn::make('published_at')
-                    ->dateTime()
-                    ->sortable(),
-                TextColumn::make('seo_title')
-                    ->searchable(),
-                TextColumn::make('deleted_at')
-                    ->dateTime()
-                    ->sortable()
-                    ->toggleable(isToggledHiddenByDefault: true),
-                TextColumn::make('created_at')
-                    ->dateTime()
-                    ->sortable()
-                    ->toggleable(isToggledHiddenByDefault: true),
-                TextColumn::make('updated_at')
-                    ->dateTime()
-                    ->sortable()
-                    ->toggleable(isToggledHiddenByDefault: true),
+                SpatieMediaLibraryImageColumn::make('thumbnail')->collection('thumbnail')->conversion('thumb'),
+                TextColumn::make('title')->searchable()->sortable(),
+                TextColumn::make('platform.name')->badge(),
+                TextColumn::make('year'),
+                TextColumn::make('status')->badge(),
+                IconColumn::make('is_featured')->boolean(),
+                TextColumn::make('published_at')->dateTime('d M Y')->sortable(),
             ])
             ->filters([
+                SelectFilter::make('platform')->relationship('platform', 'name'),
+                SelectFilter::make('status')->options(ContentStatus::class),
                 TrashedFilter::make(),
             ])
+            ->reorderable('sort_order')
+            ->defaultSort('sort_order')
+            ->recordActions([EditAction::make()])
+            ->toolbarActions([BulkActionGroup::make([
+                DeleteBulkAction::make(),
+                RestoreBulkAction::make(),
+                ForceDeleteBulkAction::make(),
+            ])])
             ->recordActions([
                 EditAction::make(),
             ])

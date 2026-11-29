@@ -15,7 +15,7 @@ return new class extends Migration
             $table->id();
             $table->foreignId('platform_id')->constrained()->restrictOnDelete();
             $table->string('title');
-            $table->string('slug')->unique();
+            $table->string('slug')->nullable();
             $table->string('year', 4)->nullable();
             $table->string('role')->nullable();
             $table->string('summary')->nullable();
