@@ -2,6 +2,8 @@
 
 namespace App\Http\Middleware;
 
+use App\Models\SiteSetting;
+use App\Models\SocialLink;
 use Illuminate\Http\Request;
 use Inertia\Middleware;
 use Tighten\Ziggy\Ziggy;
@@ -18,6 +20,8 @@ class HandleInertiaRequests extends Middleware
     /**
      * Determine the current asset version.
      */
+
+
     public function version(Request $request): ?string
     {
         return parent::version($request);
@@ -30,12 +34,36 @@ class HandleInertiaRequests extends Middleware
      */
     public function share(Request $request): array
     {
+
+        $s = SiteSetting::current()->load(['media', 'activeTrack.media']);
+        $track = $s->activeTrack;
+
+
         return [
             ...parent::share($request),
-            'auth' => [
-                'user' => $request->user(),
+            'site' => [
+                'name' => $s->site_name,
+                'tagline' => $s->tagline,
+                'open' => (bool) $s->is_open_for_freelance,
+                'availability' => $s->availability_text ?: 'Open for freelance',
+                'whatsapp' => $s->whatsapp_url,
+                'seo' => [
+                    'title' => $s->default_meta_title,
+                    'description' => $s->default_meta_description,
+                    'image' => $s->getFirstMediaUrl('og_image', 'webp') ?: null,
+                ],
+                'track' => $track ? [
+                    'title' => $track->title,
+                    'bpm' => $track->bpm,
+                    'url' => $track->getFirstMediaUrl('audio') ?: null,
+                ] : null,
+                'favicon' => $s->getFirstMediaUrl('favicon', 'webp')
+                    ?: asset('favicon.webp'),
             ],
-            'ziggy' => fn () => [
+
+            'footerLinks' => fn() => SocialLink::active()->where('show_on_footer', true)
+                ->get()->map(fn($l) => ['label' => $l->label, 'url' => $l->url, 'icon' => $l->icon])->values(),
+            'ziggy' => fn() => [
                 ...(new Ziggy)->toArray(),
                 'location' => $request->url(),
             ],

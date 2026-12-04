@@ -13,6 +13,7 @@ return new class extends Migration
     {
         Schema::create('social_links', function (Blueprint $table) {
             $table->id();
+            $table->string('icon')->default('link');
             $table->string('label');
             $table->text('url');
             $table->string('group')->default('social');   // social | shop | support

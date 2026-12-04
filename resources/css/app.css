@@ -1,8 +1,10 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
-
 @import "tailwindcss";
+
+/* =========================================
+   THEME CONFIGURATION
+   Values are injected through app.blade.php
+   from config/theme.php
+========================================= */
 
 @theme inline {
     --color-blush: var(--c-blush);
@@ -11,8 +13,17 @@
     --color-orchid: var(--c-orchid);
     --color-lilac: var(--c-lilac);
     --color-ink: var(--c-ink);
+
     --font-display: var(--f-display), sans-serif;
     --font-sans: var(--f-sans), sans-serif;
+}
+
+/* =========================================
+   ROOT & GLOBAL STYLES
+========================================= */
+
+:root {
+    --bpm: 96;
 }
 
 body {
@@ -23,5 +34,225 @@ body {
             var(--c-bg-to)
         )
         fixed;
+
     color: var(--c-ink);
+}
+
+/* =========================================
+   BOKEH BACKGROUND
+========================================= */
+
+.bokeh {
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(60px);
+    opacity: 0.5;
+    z-index: -1;
+    pointer-events: none;
+}
+
+/* =========================================
+   LINK BUTTON
+========================================= */
+
+.lb {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+
+    border: 1px solid var(--c-orchid);
+    padding: 0.85rem 1rem;
+
+    font: 800 0.95rem var(--font-display);
+    color: var(--c-orchid);
+
+    background: rgba(255, 255, 255, 0.3);
+    transition:
+        background 0.2s,
+        color 0.2s;
+}
+
+.lb:hover,
+.lb:focus-visible {
+    background: var(--c-orchid);
+    color: #fff;
+    outline: none;
+}
+
+/* =========================================
+   PLACEHOLDER
+========================================= */
+
+.ph {
+    background:
+        repeating-linear-gradient(
+            45deg,
+            rgba(255, 255, 255, 0.4) 0 10px,
+            rgba(255, 255, 255, 0.15) 10px 20px
+        ),
+        linear-gradient(135deg, var(--c-petal), var(--c-lilac));
+
+    display: grid;
+    place-items: center;
+
+    color: #fff;
+    font: 700 0.78rem var(--font-display);
+    letter-spacing: 0.08em;
+    text-align: center;
+}
+
+/* =========================================
+   PETAL ANIMATION
+========================================= */
+
+.petal {
+    position: absolute;
+    width: 48%;
+    height: 48%;
+    border-radius: 32%;
+
+    animation: beat calc(60s / var(--bpm)) ease-in-out infinite;
+    animation-play-state: paused;
+}
+
+.playing .petal,
+.playing .eq i {
+    animation-play-state: running;
+}
+
+/* =========================================
+   AUDIO EQUALIZER
+========================================= */
+
+.eq {
+    display: flex;
+    gap: 2px;
+    align-items: flex-end;
+    height: 16px;
+}
+
+.eq i {
+    width: 3px;
+    background: var(--c-orchid);
+    height: 4px;
+
+    animation: bar calc(120s / var(--bpm)) ease-in-out infinite;
+    animation-play-state: paused;
+}
+
+.eq i:nth-child(2) {
+    animation-delay: -0.2s;
+}
+
+.eq i:nth-child(3) {
+    animation-delay: -0.4s;
+}
+
+.eq i:nth-child(4) {
+    animation-delay: -0.1s;
+}
+
+/* =========================================
+   KEYFRAMES
+========================================= */
+
+@keyframes beat {
+    0%,
+    100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.09);
+    }
+}
+
+@keyframes bar {
+    0%,
+    100% {
+        height: 4px;
+    }
+
+    50% {
+        height: 16px;
+    }
+}
+
+/* =========================================
+   CHIP / TAG
+========================================= */
+
+.chip {
+    border: 1px solid var(--c-orchid);
+    padding: 0.3rem 0.9rem;
+
+    font: 700 0.85rem var(--font-display);
+    color: var(--c-orchid);
+
+    display: inline-block;
+}
+
+.chip.on {
+    background: var(--c-orchid);
+    color: #fff;
+}
+
+/* =========================================
+   RICH EDITOR CONTENT
+========================================= */
+
+.rich > * + * {
+    margin-top: 1.1rem;
+}
+
+.rich h2,
+.rich h3 {
+    font-family: var(--font-display);
+    font-weight: 800;
+    color: var(--c-rose);
+    font-size: 1.5rem;
+    margin-top: 2rem;
+}
+
+.rich ul {
+    list-style: disc;
+    padding-left: 1.4rem;
+}
+
+.rich ol {
+    list-style: decimal;
+    padding-left: 1.4rem;
+}
+
+.rich a {
+    color: var(--c-orchid);
+    text-decoration: underline;
+}
+
+.rich img {
+    max-width: 100%;
+    height: auto;
+}
+
+.rich blockquote {
+    border-left: 3px solid var(--c-orchid);
+    padding-left: 1rem;
+    opacity: 0.85;
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+:focus-visible {
+    outline: 2px solid var(--c-orchid);
+    outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .petal,
+    .eq i {
+        animation: none !important;
+    }
 }

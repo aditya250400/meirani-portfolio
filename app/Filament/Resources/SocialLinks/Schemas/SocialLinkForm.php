@@ -9,6 +9,8 @@ use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
 use Filament\Schemas\Components\Grid;
 use Filament\Schemas\Schema;
+use Filament\Schemas\Components\Utilities\Get;
+use Filament\Schemas\Components\Utilities\Set;
 
 class SocialLinkForm
 {
@@ -35,10 +37,15 @@ class SocialLinkForm
                                 'support' => 'Dukungan',
                             ]),
 
-                        TextInput::make('url')
-                            ->label('URL')
-                            ->required()
-                            ->helperText('Boleh https://, mailto:, atau tel:.'),
+
+                        TextInput::make('url')->required()->live(onBlur: true)
+                            ->afterStateUpdated(function (Set $set, Get $get, ?string $state) {
+                                // Isi ikon otomatis dari URL, kecuali admin sudah memilih sendiri
+                                if ($get('icon') === 'link' || blank($get('icon'))) {
+                                    $set('icon', SocialLink::guessIcon($state));
+                                }
+                            }),
+                        Select::make('icon')->options(config('social_icons'))->required()->searchable()->default('link'),
                     ])
                     ->columnSpanFull(),
 
@@ -70,7 +77,7 @@ class SocialLinkForm
                             )
                             ->count();
 
-                        return "{$count} / 3 slot tersedia untuk link aktif lainnya.";
+                        return "{$count} / 6 slot tersedia untuk link aktif lainnya.";
                     })
                     ->columnSpanFull(),
 
@@ -91,7 +98,7 @@ class SocialLinkForm
                         Toggle::make('show_on_footer')
                             ->label('Tampil di "Footer"')
                             ->default(true)
-                            ->helperText('Maksimal 3 link aktif.'),
+                            ->helperText('Maksimal 6 link aktif.'),
                     ])
                     ->columnSpanFull(),
             ]);

@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Model;
 use Spatie\MediaLibrary\MediaCollections\Models\Media;
 use Spatie\MediaLibrary\HasMedia;
@@ -56,5 +57,12 @@ class SiteSetting extends Model implements HasMedia
         $this->addMediaConversion('webp')->format('webp')->width(1600)
             ->performOnCollections('hero_poster', 'about_photo', 'og_image')
             ->nonQueued();
+    }
+
+    protected function whatsappUrl(): Attribute
+    {
+        return Attribute::get(fn() => $this->wa_number
+            ? 'https://wa.me/' . preg_replace('/\D/', '', $this->wa_number) . '?text=' . rawurlencode((string) $this->wa_default_text)
+            : null);
     }
 }

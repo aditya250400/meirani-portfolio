@@ -92,7 +92,14 @@ class SocialLinksTable
     public static function configure(Table $table): Table
     {
         return $table
+            ->heading('Social Links')
+            ->description('
+        Batas tampilan: Find Me maksimal 6 link aktif,
+        Footer maksimal 6 link aktif. Link nonaktif tidak dihitung
+        dalam batas kuota.
+    ')
             ->columns([
+                TextColumn::make('icon')->badge(),
                 TextColumn::make('label')
                     ->label('Label')
                     ->searchable(),
@@ -125,7 +132,7 @@ class SocialLinksTable
                             $record,
                             'show_on_footer',
                             (bool) $state,
-                            3,
+                            6,
                             'Footer',
                         )
                     ),

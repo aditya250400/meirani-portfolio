@@ -48,6 +48,7 @@ class Post extends Model implements HasMedia
     public function registerMediaConversions(?Media $media = null): void
     {
         $this->addMediaConversion('thumb')->format('webp')->width(800)->nonQueued();
+        // $this->addMediaConversion('large')->format('webp')->width(1600)->nonQueued();
     }
 
     protected static function booted(): void

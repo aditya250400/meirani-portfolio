@@ -30,20 +30,31 @@ class EditSiteSetting extends EditRecord
                 Section::make('Identity & Hero')
                     ->schema([
                         TextInput::make('site_name')->required(),
+
+
                         TextInput::make('hero_title'),
                         TextInput::make('tagline')->columnSpanFull(),
 
                         SpatieMediaLibraryFileUpload::make('hero_poster')
                             ->collection('hero_poster')
                             ->image()
-                            ->imageEditor()
-                            ->columnSpanFull(),
+                            ->imageEditor(),
 
                         SpatieMediaLibraryFileUpload::make('hero_video')
                             ->collection('hero_video')
                             ->acceptedFileTypes(['video/mp4', 'video/webm'])
                             ->maxSize(15360)
-                            ->helperText('Pendek, tanpa suara, maksimal 15 MB.')
+                            ->helperText('Pendek, tanpa suara, maksimal 15 MB.'),
+                        SpatieMediaLibraryFileUpload::make('favicon')
+                            ->label('Website Favicon')
+                            ->collection('favicon')
+                            ->image()
+                            ->imageEditor()
+                            ->imageEditorAspectRatios([
+                                '1:1',
+                            ])
+                            ->maxSize(2048)
+                            ->helperText('Upload favicon berbentuk persegi. Rekomendasi 512×512 px. Format PNG, WEBP, atau ICO yang didukung browser.')
                             ->columnSpanFull(),
                     ])
                     ->columns(2),

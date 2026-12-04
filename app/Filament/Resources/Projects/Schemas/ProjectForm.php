@@ -28,7 +28,11 @@ class ProjectForm
                 ])->columns(2)->columnSpanFull(),
 
                 Section::make('Media & Link')->schema([
-                    SpatieMediaLibraryFileUpload::make('thumbnail')->collection('thumbnail')->image()->imageEditor(),
+                    SpatieMediaLibraryFileUpload::make('thumbnail')->collection('thumbnail')->image()->acceptedFileTypes([
+                        'image/webp',
+                        'image/png',
+                        'image/jpeg',
+                    ])->imageEditor(),
                     SpatieMediaLibraryFileUpload::make('gallery')->collection('gallery')->multiple()->reorderable()->image(),
                     TextInput::make('youtube_url')->url()
                         ->rule('regex:~(youtu\.be/|youtube\.com/(watch\?v=|embed/|shorts/))[\w-]{11}~')

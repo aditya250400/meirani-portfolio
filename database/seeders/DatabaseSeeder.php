@@ -20,7 +20,7 @@ class DatabaseSeeder extends Seeder
             ],
             [
                 'name' => 'Meirani Siti Fatimah',
-                'email' => 'siti@gmail.com',
+                'email' => 'meiranisitifatimah@gmail.com',
                 'password' => env('ADMIN_MEIRANI_PASSWORD'),
             ],
         ];
@@ -45,7 +45,7 @@ class DatabaseSeeder extends Seeder
         }
 
         // Track contoh (file audio diupload lewat admin)
-        $track = Track::updateOrCreate(['title' => 'Contoh Lagu Bebas Royalti'], [
+        $track = Track::updateOrCreate(['title' => 'Lagu Saya'], [
             'artist' => 'Nama Artis',
             'bpm' => 110,
             'source_url' => '#',
@@ -64,28 +64,29 @@ class DatabaseSeeder extends Seeder
             'is_open_for_freelance' => true,
             'availability_text' => 'Open for freelance',
             'active_track_id' => $track->id,
-            'theme_palette' => 'bloom-pink',
-            'font_pair' => 'syne-dm',
+            'theme_palette' => 'cherry-blossom',
+            'font_pair' => 'onest-nunito',
             'default_meta_title' => 'Meirani | AR Experience Developer',
             'default_meta_description' => 'Portofolio filter dan lens AR untuk TikTok dan Snapchat.',
         ]);
 
         // Social links: [label, url, group, home, footer]
         $links = [
-            ['TikTok', '#', 'social', true, true],
-            ['Instagram', '#', 'social', true, true],
-            ['Snapchat', '#', 'social', true, true],
-            ['YouTube', '#', 'social', true, true],
-            ['LinkedIn', '#', 'social', false, true],
-            ['TikTok Business', '#', 'social', false, false],
-            ['Template CapCut', '#', 'shop', true, false],
+            ['TikTok', 'https://www.tiktok.com/@meiranisitifatimah', 'social', true, true],
+            ['Instagram', 'https://www.instagram.com/mrnistfatimah', 'social', true, true],
+            ['Snapchat', 'https://www.snapchat.com/@meiranistfatima', 'social', true, true],
+            ['YouTube', 'https://www.youtube.com/@mrnistfatimah', 'social', true, false],
+            ['LinkedIn', 'https://id.linkedin.com/in/meirani-siti-fatimah-1716aa1ba', 'social', false, false],
+            ['TikTok Business', 'https://www.tiktok.com/@bloompixelworks', 'social', false, false],
+            ['Template CapCut', 'https://mobile.capcutshare.com/imlv/personal-homepage?publicid=MS4wLjABAAAAtDt8vthkUv-3KhHBMiLKmoTw03tu0ARIZJdK1EN8_kHHQHj6dT3SuVq-llQ-NQIi&language=ID&region=ID&enable_looki=false', 'shop', true, false],
             ['Collshp', 'https://collshp.com/merafx?view=storefront', 'shop', true, false],
-            ['Spotify', '#', 'social', false, true],
-            ['Saweria', '#', 'support', false, true],
-            ['Email', 'mailto:bloompixelworks@gmail.com', 'social', false, true],
+            ['Spotify', 'https://open.spotify.com/artist/07C0P3pQLI6ZalEsliWGoS', 'social', false, false],
+            ['Saweria', 'https://saweria.co/mrnistfatimah', 'support', false, false],
+            ['Email', 'mailto:bloompixelworks@gmail.com', 'social', false, false],
         ];
         foreach ($links as $i => [$label, $url, $group, $home, $footer]) {
             SocialLink::updateOrCreate(['label' => $label], [
+                'icon' => SocialLink::guessIcon($url),
                 'url' => $url,
                 'group' => $group,
                 'sort_order' => $i,

@@ -21,8 +21,10 @@ class TrackForm
                     ->helperText('Bukti bebas royalti, penting kalau ada klaim.'),
                 SpatieMediaLibraryFileUpload::make('audio')->collection('audio')
                     ->acceptedFileTypes(['audio/mpeg', 'audio/mp4', 'audio/aac'])
-                    ->maxSize(8192)   // 8 MB
-                    ->helperText('MP3/AAC sekitar 128 kbps.'),
+                    ->maxSize(20480)
+                    // 15 MB
+                    ->helperText('MP3/AAC sekitar 128 kbps. Maksimal 12MB.')
+
             ]);
     }
 }

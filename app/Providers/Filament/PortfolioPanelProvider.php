@@ -25,8 +25,8 @@ class PortfolioPanelProvider extends PanelProvider
     {
         return $panel
             ->default()
-            ->id('portfolio')
-            ->path('portfolio')
+            ->id('cms')
+            ->path('cms')
             ->brandName('Meirani Content Management System')
             ->login()
             ->colors([
