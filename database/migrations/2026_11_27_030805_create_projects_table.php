@@ -29,7 +29,6 @@ return new class extends Migration
             $table->timestamp('published_at')->nullable();
             $table->string('seo_title')->nullable();
             $table->text('seo_description')->nullable();
-            $table->softDeletes();
             $table->timestamps();
             $table->index(['status', 'published_at']);
         });

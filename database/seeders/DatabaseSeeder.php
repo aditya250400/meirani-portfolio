@@ -48,17 +48,17 @@ class DatabaseSeeder extends Seeder
         $track = Track::updateOrCreate(['title' => 'Lagu Saya'], [
             'artist' => 'Nama Artis',
             'bpm' => 110,
-            'source_url' => '#',
-            'license_note' => 'Isi bukti lisensi di sini',
         ]);
 
         // Settings
         SiteSetting::current()->update([
             'site_name' => 'Meirani Siti Fatimah',
-            'hero_title' => 'Meirani Siti Fatimah',
-            'tagline' => 'AR Experience Developer · Creative Technologist · Digital Creator',
-            'about_title' => 'Halo, saya Meirani Siti Fatimah.',
-            'about_description' => 'Saya membuat filter, lens, dan pengalaman AR yang bisa dicoba langsung di TikTok dan Snapchat.',
+            'hero_title' => 'I Create Beyond the Screen.',
+            'tagline' => 'Ideas Into Experiences.',
+            'about_title' => 'A Little About Me',
+            'about_description' => "I'm Meirani Siti Fatimah, a creative technologist and digital creator passionate about AR design, digital development, and music.
+
+I explore the possibilities of technology and creativity to build experiences, create meaningful work, and bring ideas to life in my own way.",
             'wa_number' => '6289662378492',
             'wa_default_text' => 'Halo Meirani, saya tertarik bekerja sama untuk proyek AR.',
             'is_open_for_freelance' => true,
@@ -66,8 +66,8 @@ class DatabaseSeeder extends Seeder
             'active_track_id' => $track->id,
             'theme_palette' => 'cherry-blossom',
             'font_pair' => 'onest-nunito',
-            'default_meta_title' => 'Meirani | AR Experience Developer',
-            'default_meta_description' => 'Portofolio filter dan lens AR untuk TikTok dan Snapchat.',
+            'default_meta_title' => 'Meirani | Creative Technologist & Digital Creator',
+            'default_meta_description' => "Meirani Siti Fatimah is a creative technologist and digital creator specializing in AR design, web and application deployment, and music creation.",
         ]);
 
         // Social links: [label, url, group, home, footer]

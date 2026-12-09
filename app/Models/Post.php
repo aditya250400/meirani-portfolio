@@ -6,7 +6,6 @@ use App\Enums\ContentStatus;
 use App\Models\Concerns\IsPublishable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Str;
-use Illuminate\Database\Eloquent\SoftDeletes;
 use Spatie\MediaLibrary\HasMedia;
 use Spatie\MediaLibrary\InteractsWithMedia;
 use Illuminate\Database\Eloquent\Casts\Attribute;
@@ -14,7 +13,7 @@ use Spatie\MediaLibrary\MediaCollections\Models\Media;
 
 class Post extends Model implements HasMedia
 {
-    use InteractsWithMedia, IsPublishable, SoftDeletes;
+    use InteractsWithMedia, IsPublishable;
 
     protected $fillable = [
         'title',

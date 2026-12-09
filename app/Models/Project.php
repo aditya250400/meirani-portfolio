@@ -7,14 +7,13 @@ use Illuminate\Support\Str;
 use App\Enums\ContentStatus;
 use App\Models\Concerns\IsPublishable;
 use Illuminate\Database\Eloquent\Casts\Attribute;
-use Illuminate\Database\Eloquent\SoftDeletes;
 use Spatie\MediaLibrary\HasMedia;
 use Spatie\MediaLibrary\MediaCollections\Models\Media;
 use Spatie\MediaLibrary\InteractsWithMedia;
 
 class Project extends Model implements HasMedia
 {
-    use InteractsWithMedia, IsPublishable, SoftDeletes;
+    use InteractsWithMedia, IsPublishable;
 
     protected $fillable = [
         'platform_id',

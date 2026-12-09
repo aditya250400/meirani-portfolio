@@ -48,39 +48,6 @@ class SocialLinkForm
                         Select::make('icon')->options(config('social_icons'))->required()->searchable()->default('link'),
                     ])
                     ->columnSpanFull(),
-
-                Placeholder::make('home_limit_info')
-                    ->label('Batas Find Me')
-                    ->content(function (?SocialLink $record) {
-                        $count = SocialLink::query()
-                            ->where('is_active', true)
-                            ->where('show_on_home', true)
-                            ->when(
-                                $record?->exists,
-                                fn($query) => $query->whereKeyNot($record->getKey())
-                            )
-                            ->count();
-
-                        return "{$count} / 6 slot tersedia untuk link aktif lainnya.";
-                    })
-                    ->columnSpanFull(),
-
-                Placeholder::make('footer_limit_info')
-                    ->label('Batas Footer')
-                    ->content(function (?SocialLink $record) {
-                        $count = SocialLink::query()
-                            ->where('is_active', true)
-                            ->where('show_on_footer', true)
-                            ->when(
-                                $record?->exists,
-                                fn($query) => $query->whereKeyNot($record->getKey())
-                            )
-                            ->count();
-
-                        return "{$count} / 6 slot tersedia untuk link aktif lainnya.";
-                    })
-                    ->columnSpanFull(),
-
                 Grid::make([
                     'default' => 1,
                     'md' => 3,
@@ -92,13 +59,11 @@ class SocialLinkForm
 
                         Toggle::make('show_on_home')
                             ->label('Tampil di "Find Me"')
-                            ->default(true)
-                            ->helperText('Maksimal 6 link aktif.'),
+                            ->default(true),
 
                         Toggle::make('show_on_footer')
                             ->label('Tampil di "Footer"')
-                            ->default(true)
-                            ->helperText('Maksimal 6 link aktif.'),
+                            ->default(true),
                     ])
                     ->columnSpanFull(),
             ]);

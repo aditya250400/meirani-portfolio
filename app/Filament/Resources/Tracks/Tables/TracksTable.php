@@ -21,8 +21,7 @@ class TracksTable
                 TextColumn::make('bpm')
                     ->numeric()
                     ->sortable(),
-                TextColumn::make('license_note')
-                    ->searchable(),
+
                 TextColumn::make('created_at')
                     ->dateTime()
                     ->sortable()

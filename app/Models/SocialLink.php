@@ -197,30 +197,6 @@ class SocialLink extends Model
                         $socialLink->getKey()
                     )
                 );
-
-            if ($socialLink->show_on_home) {
-                $homeCount = (clone $query)
-                    ->where('show_on_home', true)
-                    ->count();
-
-                if ($homeCount >= 6) {
-                    throw ValidationException::withMessages([
-                        'show_on_home' => 'Find Me sudah penuh! Maksimal hanya 6 link aktif. Nonaktifkan link lainnya terlebih dahulu.',
-                    ]);
-                }
-            }
-
-            if ($socialLink->show_on_footer) {
-                $footerCount = (clone $query)
-                    ->where('show_on_footer', true)
-                    ->count();
-
-                if ($footerCount >= 6) {
-                    throw ValidationException::withMessages([
-                        'show_on_footer' => 'Footer sudah penuh! Maksimal hanya 3 link aktif. Nonaktifkan link lainnya terlebih dahulu.',
-                    ]);
-                }
-            }
         });
     }
 }

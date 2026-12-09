@@ -16,8 +16,6 @@ return new class extends Migration
             $table->string('title');
             $table->string('artist')->nullable();
             $table->unsignedSmallInteger('bpm')->default(120);
-            $table->text('source_url')->nullable();
-            $table->string('license_note')->nullable();
             $table->timestamps();
         });
     }
