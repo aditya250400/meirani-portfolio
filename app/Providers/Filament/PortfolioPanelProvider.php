@@ -29,6 +29,7 @@ class PortfolioPanelProvider extends PanelProvider
             ->path('cms')
             ->brandName('Meirani Content Management System')
             ->login()
+            ->profile()
             ->colors([
                 'primary' => Color::Amber,
             ])

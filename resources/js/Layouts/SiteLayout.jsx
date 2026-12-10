@@ -124,18 +124,19 @@ export default function SiteLayout({ children }) {
 
                 {/* Music player: tetap ada di semua halaman */}
                 {track && (
-                    <div className="fixed z-40 left-4 bottom-4">
+                    <div className="fixed z-40 left-3 bottom-3 sm:left-4 sm:bottom-4">
                         <button
                             type="button"
                             onClick={toggle}
                             aria-pressed={playing}
-                            className="flex items-center gap-3 bg-white/80 backdrop-blur border border-orchid px-4 py-2.5 font-display font-extrabold text-orchid shadow-lg"
+                            aria-label={
+                                playing ? "Pause music" : "Listen to music"
+                            }
+                            className="flex items-center gap-2 sm:gap-3 bg-white/90 backdrop-blur border border-orchid px-3 sm:px-4 py-3 sm:py-2.5 font-display font-extrabold text-orchid shadow-lg text-xs sm:text-sm"
                         >
                             <span>{playing ? "❚❚" : "▶"}</span>
                             <span>
-                                {playing
-                                    ? "Now playing"
-                                    : "Listen while you explore ♪"}
+                                {playing ? "Now playing" : "Listen & Explore"}
                             </span>
                             <span className="eq" aria-hidden="true">
                                 <i />
@@ -158,10 +159,14 @@ export default function SiteLayout({ children }) {
                         href={site.whatsapp}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="fixed z-40 flex items-center gap-3 px-5 py-3 font-extrabold text-white shadow-lg right-4 bottom-4 bg-orchid font-display"
+                        className="fixed z-40 flex items-center gap-2 sm:gap-3 px-3 sm:px-5 py-3 font-extrabold text-white shadow-lg right-3 bottom-3 sm:right-4 sm:bottom-4 bg-orchid font-display text-xs sm:text-sm"
                     >
-                        <SocialIcon name="whatsapp" />
-                        Chat WhatsApp
+                        <SocialIcon
+                            name="whatsapp"
+                            className="w-5 h-5 shrink-0"
+                        />
+                        <span className="hidden sm:inline">Chat WhatsApp</span>
+                        <span className="sm:hidden">WhatsApp</span>
                     </a>
                 )}
             </div>
