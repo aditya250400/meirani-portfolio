@@ -56,6 +56,7 @@ class PortfolioPanelProvider extends PanelProvider
             ])
             ->authMiddleware([
                 Authenticate::class,
-            ]);
+            ])
+            ->globalSearch(false);
     }
 }

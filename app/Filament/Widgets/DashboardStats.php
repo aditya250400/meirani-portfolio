@@ -33,7 +33,7 @@ class DashboardStats extends StatsOverviewWidget
 
         return [
             Stat::make('Pengunjung hari ini', number_format(TrafficStats::visitorsToday()))
-                ->description('Unik, zona waktu WIB')
+                ->description('Zona waktu WIB')
                 ->chart($week->pluck('visitors')->all())
                 ->color('primary'),
 
@@ -43,10 +43,10 @@ class DashboardStats extends StatsOverviewWidget
                 ->color('primary'),
 
             Stat::make('Total projects', number_format($projects))
-                ->description("{$projectsPublished} published · ".($projects - $projectsPublished).' draft'),
+                ->description("{$projectsPublished} published · " . ($projects - $projectsPublished) . ' draft'),
 
             Stat::make('Total posts', number_format($posts))
-                ->description("{$postsPublished} published · ".($posts - $postsPublished).' draft'),
+                ->description("{$postsPublished} published · " . ($posts - $postsPublished) . ' draft'),
 
             Stat::make('Total platforms', number_format(Platform::count()))
                 ->description('Dipakai untuk filter karya'),

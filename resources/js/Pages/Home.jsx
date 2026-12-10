@@ -1,4 +1,5 @@
 import { Link, usePage } from "@inertiajs/react";
+import CatalogCard from "../Components/CatalogCard";
 import CtaSection from "../Components/CtaSection";
 import LinkButton from "../Components/LinkButton";
 import { useMusic } from "../Components/MusicContext";
@@ -8,7 +9,15 @@ import ProjectCard from "../Components/ProjectCard";
 import SectionTitle from "../Components/SectionTitle";
 import Seo from "../Components/Seo";
 
-export default function Home({ hero, about, projects, brands, links, posts }) {
+export default function Home({
+    hero,
+    about,
+    projects,
+    brands,
+    links,
+    posts,
+    catalog,
+}) {
     const { playing, toggle } = useMusic();
     const track = usePage().props.site.track;
     return (
@@ -177,6 +186,29 @@ export default function Home({ hero, about, projects, brands, links, posts }) {
                     )}
                 </div>
             </section>
+
+            {/* Featured catalog */}
+            {catalog.length > 0 && (
+                <section className="mt-24">
+                    <SectionTitle
+                        action={
+                            <Link
+                                href="/catalogs"
+                                className="font-display font-bold text-orchid"
+                            >
+                                Lihat semua katalog
+                            </Link>
+                        }
+                    >
+                        Featured Catalog
+                    </SectionTitle>
+                    <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                        {catalog.map((c) => (
+                            <CatalogCard key={c.url} item={c} />
+                        ))}
+                    </div>
+                </section>
+            )}
 
             {/* Karya terbaru */}
             {projects.length > 0 && (

@@ -2,9 +2,11 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Resources\CatalogItemCardResource;
 use App\Http\Resources\PostCardResource;
 use App\Http\Resources\ProjectCardResource;
 use App\Models\Brand;
+use App\Models\CatalogItem;
 use App\Models\Post;
 use App\Models\Project;
 use App\Models\SiteSetting;
@@ -28,6 +30,9 @@ class HomeController extends Controller
             $featured = Project::published()->with(['platform', 'media'])
                 ->latest('published_at')->limit(3)->get();
         }
+
+        $catalog = CatalogItem::visible()->featured()->with('category')
+            ->orderBy('sort_order')->latest()->limit(6)->get();
 
         $posts = Post::published()->with('media')->latest('published_at')->limit(2)->get();
 
@@ -60,6 +65,7 @@ class HomeController extends Controller
                     'icon' => $l->icon,
                 ])
                 ->values(),
+            'catalog' => CatalogItemCardResource::collection($catalog)->resolve(),
             'posts' => PostCardResource::collection($posts)->resolve(),
         ]);
     }

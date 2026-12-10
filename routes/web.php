@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\CatalogController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Foundation\Application;
 use Illuminate\Support\Facades\Route;
@@ -29,6 +30,9 @@ use App\Http\Controllers\ProjectController;
 // });
 
 Route::get('/', HomeController::class)->name('home');
+
+Route::get('/catalogs', [CatalogController::class, 'index'])->name('catalogs.index');
+Route::get('/catalogs/{slug}', [CatalogController::class, 'show'])->name('catalogs.show');
 
 Route::get('/projects', [ProjectController::class, 'index'])->name('projects.index');
 Route::get('/projects/{slug}', [ProjectController::class, 'show'])->name('projects.show');

@@ -141,5 +141,6 @@ I explore the possibilities of technology and creativity to build experiences, c
             'status' => ContentStatus::Published,
             'published_at' => now()->subDays(3),
         ]);
+        $this->call(CatalogSeeder::class);
     }
 }

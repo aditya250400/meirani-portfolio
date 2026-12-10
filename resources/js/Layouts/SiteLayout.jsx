@@ -5,6 +5,7 @@ import SocialIcon from "@/Components/SocialIcon";
 
 const NAV = [
     ["/", "Home", (p) => p === "/"],
+    ["/catalogs", "Catalogs", (p) => p.startsWith("/catalogs")],
     ["/projects", "Projects", (p) => p.startsWith("/projects")],
     ["/blog", "Blog", (p) => p.startsWith("/blog")],
     ["/contact", "Contact", (p) => p.startsWith("/contact")],
@@ -20,12 +21,10 @@ export default function SiteLayout({ children }) {
     const audio = useRef(null);
     const track = site.track;
 
-    // Kecepatan animasi mengikuti BPM lagu aktif
     useEffect(() => {
         document.documentElement.style.setProperty("--bpm", track?.bpm ?? 96);
     }, [track?.bpm]);
 
-    // Tutup menu mobile setelah pindah halaman
     useEffect(() => {
         setMenu(false);
     }, [path]);
