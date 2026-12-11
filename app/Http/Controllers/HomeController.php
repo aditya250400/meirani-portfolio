@@ -34,7 +34,7 @@ class HomeController extends Controller
         $catalog = CatalogItem::visible()->featured()->with('category')
             ->orderBy('sort_order')->latest()->limit(6)->get();
 
-        $posts = Post::published()->with('media')->latest('published_at')->limit(2)->get();
+        $posts = Post::published()->with('media')->latest('published_at')->limit(4)->get();
 
         return Inertia::render('Home', [
             'hero' => [
