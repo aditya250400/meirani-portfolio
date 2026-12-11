@@ -8,7 +8,7 @@ use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
 use Filament\Tables\Table;
 use Filament\Tables\Columns\{IconColumn, SpatieMediaLibraryImageColumn, TextColumn};
-use Filament\Tables\Filters\{SelectFilter, TrashedFilter};
+use Filament\Tables\Filters\{SelectFilter,};
 use Filament\Actions\{DeleteAction, ForceDeleteBulkAction, RestoreBulkAction};
 
 class ProjectsTable
@@ -28,7 +28,6 @@ class ProjectsTable
             ->filters([
                 SelectFilter::make('platform')->relationship('platform', 'name'),
                 SelectFilter::make('status')->options(ContentStatus::class),
-                TrashedFilter::make(),
             ])
             ->reorderable('sort_order')
             ->defaultSort('sort_order')
