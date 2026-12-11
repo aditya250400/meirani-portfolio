@@ -1,0 +1,1 @@
+import{j as e,S as r}from"./app-DFEoapOg.js";function o({label:n,url:s,icon:t}){const a=/^https?:/.test(s);return e.jsxs("a",{href:s,target:a?"_blank":void 0,rel:"noopener",className:"lb",children:[e.jsxs("span",{className:"flex items-center gap-3",children:[e.jsx(r,{name:t}),n]}),e.jsx("span",{"aria-hidden":"true",children:"↗"})]})}export{o as L};

@@ -1,0 +1,1 @@
+import{j as e}from"./app-DFEoapOg.js";function n({children:t,action:s}){return e.jsxs("div",{className:"flex items-end justify-between mb-6",children:[e.jsx("h2",{className:"font-display font-extrabold text-3xl text-rose",children:t}),s]})}export{n as S};

@@ -1,0 +1,1 @@
+import{j as r}from"./app-DFEoapOg.js";function o({src:e,alt:n="",label:s="",className:i=""}){return e?r.jsx("img",{src:e,alt:n,loading:"lazy",className:`object-cover ${i}`}):r.jsx("div",{className:`ph ${i}`,children:r.jsx("span",{children:s})})}export{o as P};
